@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام التحصيل الذكي | Smart Payment</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+    <div class="dashboard-container" id="contentToExport">
+        <header>
+            <h1><i class="fas fa-crown"></i> سجل التحصيل الذكي</h1>
+            <p>إدارة المبالغ والأسماء باللغة العربية</p>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card gold">
+                <i class="fas fa-vault"></i>
+                <div class="stat-info"><span id="totalCollected">0</span><label>إجمالي المحصل</label></div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-user-check"></i>
+                <div class="stat-info"><span id="paidCount">0</span><label>عدد المسددين</label></div>
+            </div>
+        </div>
+
+        <div class="control-panel no-print">
+            <div class="input-group">
+                <input type="text" id="studentName" placeholder="اسم الطالب بالكامل...">
+                <input type="number" id="amountPaid" placeholder="المبلغ...">
+                <button onclick="addStudent()" class="add-btn">إضافة</button>
+            </div>
+
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="بحث سريع..." oninput="displayStudents()">
+                <button onclick="downloadPDF()" class="pdf-btn"><i class="fas fa-file-pdf"></i> تصدير PDF عربي</button>
+            </div>
+        </div>
+
+        <ul id="studentList"></ul>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
